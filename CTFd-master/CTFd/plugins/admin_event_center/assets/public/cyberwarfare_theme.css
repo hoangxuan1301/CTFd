@@ -1,0 +1,288 @@
+/* ==========================================================================
+   CyberWarfare Attack-Defense Public & Platform Theme (White + Neon Cyan/Green)
+   Contains ONLY visual theme rules. Zero Admin Event Center data/logic.
+   ========================================================================== */
+
+#aec-platform-bg-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+  background: #eaf5ff;
+}
+
+#aec-platform-bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.98;
+}
+
+#aec-platform-bg-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.52) 0%,
+    rgba(232, 247, 255, 0.42) 50%,
+    rgba(226, 255, 245, 0.48) 100%
+  );
+}
+
+html,
+body {
+  background: transparent !important;
+  color: #071426 !important;
+}
+
+main[role="main"] {
+  position: relative;
+  z-index: 1;
+}
+
+/* Navbar */
+.navbar {
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid #00d9ff !important;
+  box-shadow: 0 4px 20px rgba(0, 217, 255, 0.18);
+}
+
+.navbar .navbar-brand,
+.navbar .nav-link,
+.navbar .navbar-text {
+  color: #071426 !important;
+  font-weight: 700;
+}
+
+.navbar .nav-link:hover,
+.navbar .navbar-brand:hover {
+  color: #0088cc !important;
+  text-shadow: 0 0 10px rgba(0, 217, 255, 0.45);
+}
+
+.navbar .dropdown-menu {
+  background: rgba(255, 255, 255, 0.97) !important;
+  border: 1.5px solid #00d9ff !important;
+  box-shadow: 0 10px 28px rgba(7, 20, 38, 0.15);
+}
+
+.navbar .dropdown-item {
+  color: #071426 !important;
+  font-weight: 600;
+}
+
+.navbar .dropdown-item:hover {
+  background: rgba(0, 217, 255, 0.15) !important;
+}
+
+/* Hero / Jumbotron */
+.jumbotron {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.84), rgba(232, 248, 255, 0.78)) !important;
+  backdrop-filter: blur(8px);
+  border-bottom: 2px solid #00e68a;
+  box-shadow: 0 8px 28px rgba(0, 217, 255, 0.22);
+  color: #071426 !important;
+}
+
+.jumbotron h1 {
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: #071426 !important;
+  text-shadow: 0 0 16px rgba(0, 217, 255, 0.35);
+}
+
+/* Category Headers */
+.category-header h3 {
+  display: inline-block;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #071426;
+  background: rgba(255, 255, 255, 0.9);
+  border-left: 5px solid #00d9ff;
+  border-bottom: 1.5px solid rgba(0, 217, 255, 0.45);
+  padding: 6px 16px;
+  border-radius: 4px;
+  box-shadow: 0 4px 14px rgba(0, 217, 255, 0.16);
+}
+
+/* Challenge Cards (.challenge-button) */
+.challenge-button,
+.challenge-button.btn,
+.challenge-button.btn-dark {
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.88) 0%, rgba(236, 248, 255, 0.86) 100%) !important;
+  backdrop-filter: blur(8px);
+  color: #071426 !important;
+  border: 2px solid #00d9ff !important;
+  border-radius: 10px !important;
+  box-shadow: 0 10px 26px rgba(7, 20, 38, 0.18), 0 0 18px rgba(0, 217, 255, 0.3) !important;
+  transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.challenge-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #00d9ff, #00e68a);
+}
+
+.challenge-button:hover {
+  transform: translateY(-4px) scale(1.015);
+  border-color: #00e68a !important;
+  box-shadow: 0 14px 30px rgba(7, 20, 38, 0.18), 0 0 26px rgba(0, 230, 138, 0.48) !important;
+}
+
+.challenge-button .challenge-inner p {
+  font-weight: 800;
+  font-size: 1.08rem;
+  color: #071426 !important;
+  margin-bottom: 6px;
+}
+
+.challenge-button .challenge-inner span {
+  display: inline-block;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-weight: 800;
+  font-size: 0.92rem;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(0, 217, 255, 0.16);
+  border: 1px solid #00d9ff;
+  color: #005b8f;
+}
+
+/* Solved Challenge Card */
+.challenge-button.challenge-solved {
+  background: linear-gradient(150deg, #f2fff9 0%, #dcffef 100%) !important;
+  border-color: #00e68a !important;
+  box-shadow: 0 10px 24px rgba(0, 230, 138, 0.28), 0 0 20px rgba(0, 230, 138, 0.35) !important;
+}
+
+.challenge-button.challenge-solved::before {
+  background: linear-gradient(90deg, #00e68a, #00d9ff);
+}
+
+.challenge-button.challenge-solved .challenge-inner span {
+  background: #00e68a;
+  border-color: #00b86b;
+  color: #042416;
+}
+
+/* Global Buttons */
+.btn-primary,
+.btn-dark:not(.challenge-button) {
+  background: linear-gradient(135deg, #00b4ff 0%, #00e68a 100%) !important;
+  border: 1.5px solid #00d9ff !important;
+  color: #071426 !important;
+  font-weight: 800 !important;
+  box-shadow: 0 4px 14px rgba(0, 217, 255, 0.32) !important;
+}
+
+.btn-primary:hover,
+.btn-dark:not(.challenge-button):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(0, 230, 138, 0.48) !important;
+}
+
+.btn-outline-secondary {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-color: #00d9ff !important;
+  color: #071426 !important;
+  font-weight: 700 !important;
+}
+
+/* Panels, Modals, Tables, Cards */
+.card,
+.modal-content,
+.table {
+  background: rgba(255, 255, 255, 0.93) !important;
+  color: #071426 !important;
+  border: 1.5px solid rgba(0, 217, 255, 0.45) !important;
+  box-shadow: 0 10px 28px rgba(7, 20, 38, 0.12);
+}
+
+.table thead th {
+  background: rgba(0, 217, 255, 0.12) !important;
+  color: #071426 !important;
+  border-bottom: 2px solid #00d9ff !important;
+}
+
+.form-control,
+.form-select,
+.custom-select {
+  background: #ffffff !important;
+  color: #071426 !important;
+  border: 1.5px solid rgba(0, 170, 255, 0.45) !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #00e68a !important;
+  box-shadow: 0 0 0 0.2rem rgba(0, 230, 138, 0.25) !important;
+}
+
+.footer {
+  background: rgba(255, 255, 255, 0.85) !important;
+  border-top: 1px solid rgba(0, 217, 255, 0.35);
+}
+
+/* ---------- Live Scoreboard Rank & Score Jump Animations ---------- */
+@keyframes aec-sb-row-up {
+  0% {
+    background-color: rgba(0, 230, 138, 0.45);
+    box-shadow: inset 4px 0 0 #00e68a, 0 0 18px rgba(0, 230, 138, 0.45);
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: none;
+  }
+}
+
+@keyframes aec-sb-row-down {
+  0% {
+    background-color: rgba(255, 159, 28, 0.32);
+    box-shadow: inset 4px 0 0 #f59e0b;
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: none;
+  }
+}
+
+@keyframes aec-sb-score-pop {
+  0% {
+    transform: scale(1);
+    color: #007a4d;
+  }
+  35% {
+    transform: scale(1.22);
+    color: #00c853;
+    text-shadow: 0 0 12px rgba(0, 230, 138, 0.6);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.aec-row-up {
+  animation: aec-sb-row-up 1.6s ease-out;
+}
+
+.aec-row-down {
+  animation: aec-sb-row-down 1.4s ease-out;
+}
+
+.aec-score-pop {
+  display: inline-block;
+  animation: aec-sb-score-pop 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}

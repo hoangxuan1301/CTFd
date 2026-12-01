@@ -1,0 +1,160 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<div class="aec-hero-banner">
+  <video class="aec-hero-video" autoplay muted loop playsinline preload="auto">
+    <source src="{{ request.script_root }}/admin/event-center/assets/animations/dashboard_banner.mp4" type="video/mp4">
+  </video>
+  <div class="aec-hero-scrim"></div>
+  <div class="container aec-hero-content">
+    <span class="aec-hero-kicker">DEFENSE GRID ONLINE // ATTACK-DEFENSE OPS</span>
+    <h1 class="aec-hero-title">Admin Event Center</h1>
+    <p class="aec-hero-sub">Digital Command Center &mdash; Real-time First Blood, Top 3 &amp; Final Countdown</p>
+  </div>
+</div>
+
+<div class="container pb-5" id="aec-dashboard-root">
+  <div class="aec-dashboard-shell">
+    <div class="aec-warfare-banner">
+      <div>
+        <strong style="color:#071426;">CYBER WARFARE OPS // ATTACK-DEFENSE TELEMETRY</strong>
+        <span class="text-muted ml-2">Live breach &amp; leaderboard domination monitor</span>
+      </div>
+      <span class="aec-warfare-tag">DEFENSE GRID ONLINE</span>
+    </div>
+    <div class="row">
+      <!-- Personal Admin Preferences -->
+      <div class="col-lg-6 mb-4">
+        <div class="aec-panel">
+          <div class="aec-panel-title">
+            <span>Personal HUD Configuration</span>
+            <span id="aec-settings-saved" class="badge badge-success" style="opacity:0; transition: opacity 0.25s;">Saved</span>
+          </div>
+          <p class="text-muted small mb-3">
+            Settings are stored per Admin account and persist across sessions without affecting other Admins.
+          </p>
+
+          <!-- First Blood -->
+          <div class="aec-setting-group">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <strong style="color:#e01e5a;">1. FIRST BLOOD // BREACH ALERT</strong>
+              <div>
+                <button type="button" class="aec-btn-cyber aec-btn-cyber-red mr-1" data-aec-test-sound="first_blood">TEST SOUND</button>
+                <button type="button" class="aec-btn-cyber aec-btn-cyber-red" data-aec-test-anim="first_blood">TEST ANIMATION</button>
+              </div>
+            </div>
+            <label class="aec-switch-row">
+              <span>Enable First Blood Notification</span>
+              <input type="checkbox" data-aec-setting="fb_notify" {% if settings.fb_notify %}checked{% endif %}>
+            </label>
+            <label class="aec-switch-row">
+              <span>Enable First Blood Sound</span>
+              <input type="checkbox" data-aec-setting="fb_sound" {% if settings.fb_sound %}checked{% endif %}>
+            </label>
+            <label class="aec-switch-row">
+              <span>Enable First Blood Animation</span>
+              <input type="checkbox" data-aec-setting="fb_anim" {% if settings.fb_anim %}checked{% endif %}>
+            </label>
+          </div>
+
+          <!-- Top 3 -->
+          <div class="aec-setting-group">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <strong style="color:#0077b6;">2. TOP 3 // DOMINATION ALERT</strong>
+              <div>
+                <button type="button" class="aec-btn-cyber mr-1" data-aec-test-sound="top3">TEST SOUND</button>
+                <button type="button" class="aec-btn-cyber mr-1" data-aec-test-anim="new_champion">TEST #1</button>
+                <button type="button" class="aec-btn-cyber mr-1" data-aec-test-anim="top_2">TEST #2</button>
+                <button type="button" class="aec-btn-cyber" data-aec-test-anim="top_3">TEST #3</button>
+              </div>
+            </div>
+            <label class="aec-switch-row">
+              <span>Enable Top 3 Notification</span>
+              <input type="checkbox" data-aec-setting="top3_notify" {% if settings.top3_notify %}checked{% endif %}>
+            </label>
+            <label class="aec-switch-row">
+              <span>Enable Top 3 Sound</span>
+              <input type="checkbox" data-aec-setting="top3_sound" {% if settings.top3_sound %}checked{% endif %}>
+            </label>
+            <label class="aec-switch-row">
+              <span>Enable Top 3 Animation</span>
+              <input type="checkbox" data-aec-setting="top3_anim" {% if settings.top3_anim %}checked{% endif %}>
+            </label>
+          </div>
+
+          <!-- Countdown -->
+          <div class="aec-setting-group">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <strong style="color:#00875a;">3. FINAL COUNTDOWN HUD</strong>
+              <div>
+                <button type="button" class="aec-btn-cyber mr-1" data-aec-test-sound="cd_warn">TEST SOUND</button>
+                <button type="button" class="aec-btn-cyber mr-1" data-aec-test-anim="cd_warn">TEST WARN</button>
+                <button type="button" class="aec-btn-cyber aec-btn-cyber-red" data-aec-test-anim="cd_end">TEST 00:00</button>
+              </div>
+            </div>
+            <label class="aec-switch-row">
+              <span>Enable Countdown HUD</span>
+              <input type="checkbox" data-aec-setting="cd_enabled" {% if settings.cd_enabled %}checked{% endif %}>
+            </label>
+            <label class="aec-switch-row">
+              <span>Enable Countdown Sound</span>
+              <input type="checkbox" data-aec-setting="cd_sound" {% if settings.cd_sound %}checked{% endif %}>
+            </label>
+            <label class="aec-switch-row">
+              <span>Enable Countdown Alert Effects</span>
+              <input type="checkbox" data-aec-setting="cd_effects" {% if settings.cd_effects %}checked{% endif %}>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Current Top 3 + Recent Event Stream -->
+      <div class="col-lg-6 mb-4">
+        <div class="aec-panel mb-3" style="height:auto;">
+          <div class="aec-panel-title">
+            <span>Current Live Top 3</span>
+            <span class="text-muted" style="font-size:11px;">CTFd Tie-Break Official</span>
+          </div>
+          <div id="aec-live-top3-list">
+            {% if top3 %}
+              {% for row in top3 %}
+              <div class="aec-top3-row aec-rank-{{ row.rank }}" data-account-id="{{ row.account_id }}" data-rank="{{ row.rank }}" data-score="{{ row.score }}">
+                <span>#{{ row.rank }} &mdash; {{ row.name }}</span>
+                <span class="aec-top3-score">{{ row.score }} pts</span>
+              </div>
+              {% endfor %}
+            {% else %}
+              <div class="text-muted small">No ranked teams/players yet.</div>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="aec-panel" style="height:auto;">
+          <div class="aec-panel-title">
+            <span>Recent Event Feed</span>
+            <span class="text-muted" style="font-size:11px;">Cursor #{{ latest_event_id }}</span>
+          </div>
+          <div class="aec-log-list" id="aec-event-log-list">
+            {% if recent_events %}
+              {% for ev in recent_events %}
+                {% set p = ev.payload %}
+                <div class="aec-log-item {% if ev.event_type == 'first_blood' %}aec-log-fb{% elif ev.subtype == 'top_2' %}aec-log-top2{% elif ev.subtype == 'top_3' %}aec-log-top3{% endif %}">
+                  <strong>[{{ p.title or ev.event_type }}]</strong>
+                  {% if ev.event_type == 'first_blood' %}
+                    {{ p.account_name }} breached <span class="aec-chal-pill">{{ p.challenge_name }}</span>
+                  {% elif ev.event_type == 'top3_achievement' %}
+                    {{ p.account_name }} reached Rank #{{ p.rank }} ({{ p.score }} pts)
+                  {% endif %}
+                  <span class="float-right text-muted">{{ ev.created_at }}</span>
+                </div>
+              {% endfor %}
+            {% else %}
+              <div id="aec-empty-log-msg" class="text-muted small">No events recorded yet.</div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
