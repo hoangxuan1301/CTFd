@@ -47,6 +47,7 @@ def _register_sqlalchemy_listeners():
     if _SA_LISTENERS_REGISTERED:
         return
 
+    # Bước 1: Đánh dấu các đối tượng Solves mới ngay khi chúng được flush
     @event.listens_for(Session, "after_flush")
     def _track_new_solves(session, flush_context):
         if not _is_plugin_active():
@@ -54,22 +55,29 @@ def _register_sqlalchemy_listeners():
         if session.info.get("aec_internal"):
             return
 
-        pending = session.info.setdefault("aec_new_solve_ids", [])
+        # Lưu trữ chính đối tượng (chưa có ID) vào session info
+        pending_objects = session.info.setdefault("aec_pending_solve_objects", [])
         for obj in session.new:
-            if isinstance(obj, Solves) and obj.id is not None:
-                if obj.id not in pending:
-                    pending.append(obj.id)
+            if isinstance(obj, Solves) and obj not in pending_objects:
+                pending_objects.append(obj)
 
     @event.listens_for(Session, "after_rollback")
     def _clear_on_rollback(session):
-        session.info.pop("aec_new_solve_ids", None)
+        session.info.pop("aec_pending_solve_objects", None)
 
+    # Bước 2: Lấy ID thật sau khi commit thành công
     @event.listens_for(Session, "after_commit")
     def _handle_committed_solves(session):
-        solve_ids = session.info.pop("aec_new_solve_ids", None)
-        if not solve_ids or not _is_plugin_active():
+        pending_objects = session.info.pop("aec_pending_solve_objects", None)
+        if not pending_objects or not _is_plugin_active():
             return
         if session.info.get("aec_internal") or session.info.get("aec_processing"):
+            return
+
+        # Bây giờ đối tượng đã được commit, obj.id đã có giá trị
+        solve_ids = [obj.id for obj in pending_objects if getattr(obj, "id", None) is not None]
+        
+        if not solve_ids:
             return
 
         if has_request_context():
