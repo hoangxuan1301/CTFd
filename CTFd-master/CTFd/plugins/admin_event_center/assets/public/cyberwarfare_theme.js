@@ -172,4 +172,23 @@
   } else {
     init();
   }
+
+  // --- BẮT ĐẦU ĐOẠN CODE DỌN DẸP MODAL-BACKDROP ---
+  document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('hidden.bs.modal', function () {
+      setTimeout(function() {
+        const backdrops = document.querySelectorAll('.modal-backdrop');
+        if (backdrops.length > 0) {
+          backdrops.forEach(function(backdrop) {
+            backdrop.remove();
+          });
+          document.body.classList.remove('modal-open');
+          document.body.style.overflow = '';
+          document.body.style.paddingRight = '';
+        }
+      }, 300);
+    });
+  });
+  // --- KẾT THÚC ĐOẠN CODE DỌN DẸP ---
+
 })();
