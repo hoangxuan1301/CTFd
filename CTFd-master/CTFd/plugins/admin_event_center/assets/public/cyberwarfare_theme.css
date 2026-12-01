@@ -286,3 +286,18 @@ main[role="main"] {
   display: inline-block;
   animation: aec-sb-score-pop 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
+/* ==========================================
+   FIX LỖI MODAL-BACKDROP BỊ KẸT
+   ========================================== */
+.modal-backdrop {
+  pointer-events: none !important;
+  z-index: 1040 !important;
+}
+
+.modal {
+  z-index: 1050 !important;
+}
+
+.modal-content {
+  z-index: 1055 !important;
+}
