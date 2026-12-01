@@ -37,7 +37,7 @@
 
 #aec-alert-stage.aec-stage-active {
   display: block;
-  pointer-events: auto;
+  pointer-events: none;
 }
 
 .aec-alert-card {
