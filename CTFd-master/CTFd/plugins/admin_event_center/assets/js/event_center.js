@@ -845,11 +845,12 @@
       row.setAttribute("data-score", String(entry.score));
 
       const left = document.createElement("span");
-      left.textContent = "#" + entry.rank + " — " + entry.name;
+      // Đã thêm fallback an toàn
+      left.textContent = "#" + entry.rank + " — " + (entry.name || "Unknown");
 
       const right = document.createElement("span");
       right.className = "aec-top3-score";
-      right.textContent = entry.score + " pts";
+      right.textContent = (entry.score || 0) + " pts";
 
       const prev = prevMap.get(Number(entry.account_id));
       if (!prev || entry.rank < prev.rank) {
@@ -877,10 +878,11 @@
     tbody.querySelectorAll("tr").forEach((tr) => {
       const link = tr.querySelector("a");
       const tds = tr.querySelectorAll("td");
-      if (!link || tds.length < 3) return;
+      if (!link || tds.length < 4) return;
       const key = link.textContent.trim();
       const rank = parseInt(tr.querySelector("th, td")?.textContent.trim() || "0", 10) || 0;
-      const score = parseInt(tds[2]?.textContent.trim() || "0", 10) || 0;
+      // Sửa lỗi index: Cột Score nằm ở vị trí thứ 4 (index 3)
+      const score = parseInt(tds[3]?.textContent.trim() || "0", 10) || 0;
       prevMap.set(key, { rank, score });
     });
 
@@ -907,14 +909,15 @@
             const placeEl = tr.querySelector("th");
             const tds = tr.querySelectorAll("td");
             if (placeEl) placeEl.textContent = String(item.rank);
-            if (tds.length >= 3) {
-              tds[2].textContent = String(item.score);
+            // Sửa index tương tự ở đây
+            if (tds.length >= 4) {
+              tds[3].textContent = String(item.score);
             }
             const prev = prevMap.get(name);
             if (prev) {
               if (item.rank < prev.rank) tr.classList.add("aec-row-up");
               else if (item.rank > prev.rank) tr.classList.add("aec-row-down");
-              if (item.score !== prev.score && tds[2]) tds[2].classList.add("aec-score-pop");
+              if (item.score !== prev.score && tds[3]) tds[3].classList.add("aec-score-pop");
             }
           }
           tbody.appendChild(tr);
